@@ -62,6 +62,23 @@ Neither helps significantly. A fresh try from the start succeeds on 42% of faile
 but by the time the guard fires the arm has often moved the bowl. Details:
 [recovery](docs/recovery.md).
 
+## Grasp correction
+
+Most failures are empty grasps: the gripper closes a few centimetres beside the bowl.
+Instead of recovering after the stall, a small learned correction nudges the hand
+during the approach, with no pause. The correction comes from a camera-based CNN
+trained with one round of DAgger, and it is capped at 0.3 action units. It is compared
+against no-correction runs from the same scenes:
+
+| | Failures (21) that succeed | Good runs (39) that stay good |
+|---|---:|---:|
+| No correction | 2 | 32 |
+| Learned correction | **17** (p = 6e-5) | 33 |
+
+About 2 of the good runs it breaks fail because of the grasp itself. Gating the
+correction on the guard's disagreement score made it worse (6 of 21). Details:
+[grasp correction](docs/grasp_correction.md).
+
 ## Quick start
 
 Requires Python 3.12, a CUDA GPU (8 GB is enough) and `libosmesa6`.
@@ -84,6 +101,7 @@ More commands: [runbook](docs/runbook.md).
 src/backstop/   env, policy, perturb, record, corpus, label, guard, recover, eval
 cpp/            header-only C++17 port of the online guard (matches Python bit for bit)
 scripts/        evaluation, guard freezing, recovery, verification, viewers
+experiments/    grasp correction (oracle, learned probe, DAgger, gated test)
 configs/        recording, evaluation and recovery configs; the locked metric
 docs/           results, design notes and ADRs
 ```
@@ -98,7 +116,8 @@ more to do.
 ## Documentation
 
 - [Evaluation](docs/evaluation.md) · [Experiments](docs/experiments.md) ·
-  [Recovery](docs/recovery.md) · [Corpus and data format](docs/corpus.md)
+  [Recovery](docs/recovery.md) · [Grasp correction](docs/grasp_correction.md) ·
+  [Corpus and data format](docs/corpus.md)
 - [Engineering notes](docs/engineering_notes.md): the silent bugs we hit and the checks
   that now catch them
 - [Throughput](docs/throughput.md) · [Runbook](docs/runbook.md)
