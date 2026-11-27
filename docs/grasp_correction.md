@@ -11,6 +11,12 @@ version is the result. Residual RL on the grasp is not justified by these number
 Code: `experiments/grasp_correction/`. Outputs are in `data/grasp_correction_wide/`,
 which is git-ignored.
 
+![grasp fix](assets/grasp_fix_ep001.gif)
+
+*Episode 1, restored from the same start, without (left) and with (right) the learned
+correction. [Video](assets/grasp_fix_ep001.mp4). Rendered by
+`experiments/grasp_correction/make_clip.py` from `FRAMES=1` runs.*
+
 ## Why this exists
 
 Recovery after the guard fires does not help ([recovery](recovery.md)): by then the arm

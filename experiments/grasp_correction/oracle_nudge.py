@@ -14,6 +14,7 @@ the recording, so every corrected run is compared against a no-correction contro
     SPOIL=1 LEARNED_WEIGHTS=$D/probe_vision_dagger.pt ... $D/spoil          # unused successes
     GATE=1 LEARNED_WEIGHTS=$D/probe_vision_dagger.pt ... $D/gated           # disagreement-gated
     TRACE=1,9 LEARNED_WEIGHTS=... $D/trace                                  # per-step traces
+    FRAMES=1 LEARNED_WEIGHTS=... $D/clip           # camera frames, with and without correction
 """
 
 from __future__ import annotations
@@ -123,6 +124,7 @@ RECORD: list | None = None  # DAgger: frames the learned nudge visits, with the 
 GATE_LO, GATE_HI, GATE_WINDOW = 0.103, 0.145, 10
 GATE = bool(os.environ.get("GATE"))
 TRACE: list | None = None  # diagnosis: step, finger gap, true err, predicted err, delta, hand, bowl
+FRAMES: list | None = None  # agentview frames for a clip (FRAMES=ids)
 
 
 def small_images(frame_obs: dict) -> np.ndarray:
@@ -151,6 +153,8 @@ def run(runtime, obs, decide, ep, eps: float) -> dict:
     scores, weights = [], []
     while not done and step < min(MAX_STEPS, max_episode_steps(vec_env)):
         prepared = obs.prepare(raw, task)
+        if FRAMES is not None:
+            FRAMES.append(np.asarray(prepared.frame_obs["image"]).copy())
         state = np.asarray(prepared.frame_obs["state"], dtype=np.float64)
         decision = decide(
             obs.normalize(prepared), episode_seed=ep["seed"], step=step, perturb=lambda a: a
@@ -279,6 +283,10 @@ def main() -> int:
             global TRACE
             TRACE = []
             plan = [(int(i), 0.3) for i in os.environ["TRACE"].split(",")]
+        if os.environ.get("FRAMES"):  # e.g. FRAMES=1: each run with and without the correction
+            global FRAMES
+            FRAMES = []
+            plan = [(int(i), e) for i in os.environ["FRAMES"].split(",") for e in (0.0, 0.3)]
         if len(sys.argv) > 2:
             plan = plan[: int(sys.argv[2])]
         for index, eps in plan:
@@ -288,7 +296,11 @@ def main() -> int:
                 RECORD.clear()
             if TRACE is not None:
                 TRACE.clear()
+            if FRAMES is not None:
+                FRAMES.clear()
             row = run(runtime, obs, decide, episodes[index], eps)
+            if FRAMES:
+                np.save(out / f"frames_ep{index:03d}_eps{eps}.npy", np.stack(FRAMES))
             if TRACE:
                 np.save(out / f"trace_ep{index:03d}.npy", np.stack(TRACE))
             if RECORD:

@@ -75,6 +75,12 @@ against no-correction runs from the same scenes:
 | No correction | 2 | 32 |
 | Learned correction | **17** (p = 6e-5) | 33 |
 
+![grasp fix](docs/assets/grasp_fix_ep001.gif)
+
+*The same restored scene (episode 1, the failure above) without and with the correction:
+the nudge moves the gripper onto the bowl, and the run succeeds at step 70 instead of stalling.
+[Video](docs/assets/grasp_fix_ep001.mp4).*
+
 About 2 of the good runs it breaks fail because of the grasp itself. Gating the
 correction on the guard's disagreement score made it worse (6 of 21). Details:
 [grasp correction](docs/grasp_correction.md).

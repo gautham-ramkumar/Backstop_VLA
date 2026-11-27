@@ -16,3 +16,5 @@ touch $D/spoil_done
 run $E/oracle_nudge.py $D/nudge > $D/nudge.log 2>&1
 LEARNED_WEIGHTS=$D/probe_vision_dagger.pt run $E/oracle_nudge.py $D/nudge_dagger > $D/nudge_dagger.log 2>&1
 GATE=1 LEARNED_WEIGHTS=$D/probe_vision_dagger.pt run $E/oracle_nudge.py $D/gated > $D/gated.log 2>&1
+FRAMES=1 LEARNED_WEIGHTS=$D/probe_vision_dagger.pt run $E/oracle_nudge.py $D/clip > $D/clip.log 2>&1
+env -u PYTHONPATH uv run python $E/make_clip.py $D/clip 1 docs/assets
