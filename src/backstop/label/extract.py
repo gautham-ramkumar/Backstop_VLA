@@ -11,7 +11,6 @@ after recording a new shard without re-litigating finished review work.
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -154,21 +153,3 @@ def write_labels(path: str | Path, rows: list[dict[str, Any]]) -> None:
         for row in rows:
             handle.write(json.dumps(row) + "\n")
     tmp.replace(file)
-
-
-def mark_reviewed(
-    row: dict[str, Any],
-    *,
-    category: str,
-    onset_range: tuple[int, int] | None,
-    notes: str,
-) -> dict[str, Any]:
-    row = dict(row)
-    row["review"] = {
-        "status": REVIEWED,
-        "category": category,
-        "onset_range": list(onset_range) if onset_range is not None else None,
-        "notes": notes or None,
-        "reviewed_at": datetime.now(UTC).isoformat(),
-    }
-    return row

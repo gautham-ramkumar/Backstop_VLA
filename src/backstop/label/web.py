@@ -1,16 +1,15 @@
-"""What the two local browser tools share: episode video clips and a small JSON server.
+"""Episode video clips and a small JSON server for the local guard viewer.
 
-`scripts/review_server.py` (label review) and `scripts/guard_viewer.py` (guard
-scores) each serve a static page, a few JSON endpoints, and episode videos.
-Their own routes and state stay in those scripts. This module holds the parts
-they have in common:
+`scripts/guard_viewer.py` serves a static page, a few JSON endpoints, and
+episode videos. Its own routes and state stay in that script. This module holds
+the reusable parts:
 
 - `VideoClips` cuts one episode's clip out of LeRobot's per-chunk video, once,
   and caches it as H.264 so every browser can play it.
 - `JsonRequestHandler` is a `BaseHTTPRequestHandler` with JSON replies,
   traversal-safe static assets, and video served with HTTP Range support.
 
-Stdlib only (plus ffmpeg on PATH for cutting clips): a local review page does
+Stdlib only (plus ffmpeg on PATH for cutting clips): a local viewer page does
 not need a web framework.
 """
 

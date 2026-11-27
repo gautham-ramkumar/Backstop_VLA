@@ -101,7 +101,7 @@ more to do.
   [Recovery](docs/recovery.md) · [Corpus and data format](docs/corpus.md)
 - [Engineering notes](docs/engineering_notes.md): the silent bugs we hit and the checks
   that now catch them
-- [Throughput](docs/throughput.md) · [Runbook](docs/runbook.md) · [Failures](docs/failures.md)
+- [Throughput](docs/throughput.md) · [Runbook](docs/runbook.md)
 - Decisions: [001 metric](docs/adr/001-metric.md) ·
   [002 checkpoint](docs/adr/002-checkpoint.md) ·
   [003 perturbations](docs/adr/003-perturbation-schema.md) ·

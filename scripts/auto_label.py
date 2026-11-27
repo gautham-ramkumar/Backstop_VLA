@@ -6,11 +6,9 @@ state) and proposes a failure category and an onset range, per
 `Week2_plan.md`'s "Auto proto-labels" section. Writes/merges
 `artifacts/corpus/labels.jsonl`, ADR-003's label sidecar.
 
-The proposals are a starting point, not a verdict -- `scripts/review_server.py`
-is where a human confirms or overrides them, and the agreement rate between
-the two is itself one of the week-2 deliverables. This script never marks a
-row `reviewed`; only the review server does that, and this script never
-touches a row that already is.
+The proposals are a starting point, not a verdict. Rows a human already
+reviewed (169 failure onsets, done with a since-removed review page) are never
+overwritten.
 
     uv run python scripts/auto_label.py                  # every recorded shard
     uv run python scripts/auto_label.py --shard lighting  # one shard only
