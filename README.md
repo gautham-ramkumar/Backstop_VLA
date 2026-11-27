@@ -117,7 +117,7 @@ more to do.
 
 - [Evaluation](docs/evaluation.md) · [Experiments](docs/experiments.md) ·
   [Recovery](docs/recovery.md) · [Grasp correction](docs/grasp_correction.md) ·
-  [Corpus and data format](docs/corpus.md)
+  [Related work](docs/related_work.md) · [Corpus and data format](docs/corpus.md)
 - [Engineering notes](docs/engineering_notes.md): the silent bugs we hit and the checks
   that now catch them
 - [Throughput](docs/throughput.md) · [Runbook](docs/runbook.md)
